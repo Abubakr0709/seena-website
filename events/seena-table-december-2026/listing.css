@@ -1,0 +1,212 @@
+.seena-table-feature {
+  --listing-paper: #fbf8f0;
+  --listing-rule: #e0d8c8;
+  background: var(--listing-paper);
+  border-color: var(--listing-rule);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  scroll-margin-top: 8rem;
+}
+
+.seena-table-feature:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 4px;
+}
+
+.seena-table-feature__visual {
+  position: relative;
+  min-height: 22rem;
+  overflow: hidden;
+  background: #304332;
+}
+
+.seena-table-feature__visual img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seena-table-feature .event-featured-body {
+  min-width: 0;
+  padding: clamp(1.6rem, 3.4vw, 3rem);
+}
+
+.seena-table-feature .event-title {
+  margin-bottom: .9rem;
+  font-size: clamp(2.55rem, 4.1vw, 3.75rem);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.025em;
+}
+
+.seena-table-feature .event-title em {
+  color: var(--sage-deep);
+}
+
+.seena-table-feature__credit {
+  display: flex;
+  align-items: center;
+  gap: .34em;
+  margin-top: .32em;
+  color: var(--sage-deep);
+  font-size: .51em;
+  line-height: 1.1;
+}
+
+.seena-table-feature__with {
+  font-style: italic;
+}
+
+.seena-table-feature__wordmark {
+  font-size: 1.25em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.seena-table-feature__wordmark,
+.seena-table-feature__emblem {
+  color: #65483a;
+}
+
+.seena-table-feature__emblem {
+  display: none;
+}
+
+@supports (mask-image: url("")) {
+  .seena-table-feature__wordmark {
+    display: block;
+    position: relative;
+    width: min(4.05em, 67%);
+    aspect-ratio: 500 / 112;
+    background: currentColor;
+    mask: url("the-folks-wordmark.svg") center / contain no-repeat;
+  }
+
+  .seena-table-feature__wordmark > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .seena-table-feature__emblem {
+    display: block;
+    flex: none;
+    width: 1.15em;
+    aspect-ratio: 135 / 177;
+    background: currentColor;
+    mask: url("the-folks-emblem.svg") center / contain no-repeat;
+  }
+}
+
+.seena-table-feature .event-desc {
+  margin-bottom: 1.15rem;
+  font-weight: 400;
+}
+
+.seena-table-feature__schedule {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .85rem 1rem;
+  margin-bottom: 1.15rem;
+  padding: .9rem 0;
+  border-block: 1px solid var(--listing-rule);
+  color: var(--text-mid);
+}
+
+.seena-table-feature__date {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  color: var(--sage-deep);
+}
+
+.seena-table-feature__day {
+  font: 400 clamp(2.8rem, 4vw, 3.9rem)/.95 'Cormorant Garamond', serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.045em;
+}
+
+.seena-table-feature__month {
+  margin-top: .38rem;
+  font-size: .67rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.seena-table-feature__where {
+  padding-left: 1rem;
+  border-left: 1px solid var(--listing-rule);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.seena-table-feature__when,
+.seena-table-feature__venue {
+  display: block;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.seena-table-feature__venue {
+  margin-top: .16rem;
+}
+
+.seena-table-feature__footer {
+  display: flex;
+  align-items: center;
+  gap: .65rem 1rem;
+  flex-wrap: wrap;
+}
+
+.seena-table-feature .event-cta {
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.seena-table-feature__availability {
+  color: var(--text-mid);
+  font-size: .8125rem;
+}
+
+@media (max-width: 960px) {
+  .seena-table-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seena-table-feature__visual {
+    min-height: 0;
+    height: clamp(12rem, 57vw, 23rem);
+  }
+}
+
+@media (max-width: 390px) {
+  .seena-table-feature .event-featured-body {
+    padding: 1.25rem;
+  }
+
+  .seena-table-feature__schedule {
+    column-gap: .75rem;
+  }
+
+  .seena-table-feature__where {
+    padding-left: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seena-table-feature {
+    transition: none;
+  }
+
+  .seena-table-feature:hover {
+    transform: none;
+  }
+}
