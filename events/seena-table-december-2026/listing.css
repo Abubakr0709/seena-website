@@ -55,8 +55,9 @@
   line-height: 1.1;
 }
 
-.seena-table-feature__with {
-  font-style: italic;
+.seena-table-feature__connector {
+  font-size: .82em;
+  font-weight: 500;
 }
 
 .seena-table-feature__wordmark {
